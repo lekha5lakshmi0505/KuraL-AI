@@ -19,9 +19,18 @@ let sessions = JSON.parse(localStorage.getItem("kural_scrolls") || "[]");
 let currentSessionId = null;
 
 toggleSidebarBtn.onclick = () => sidebar.classList.toggle("collapsed");
-if (window.innerWidth <= 768) {
-    sidebar.classList.add("collapsed");
+const closeSidebarBtn = document.getElementById("close-sidebar-btn");
+if (closeSidebarBtn) {
+    closeSidebarBtn.onclick = () => sidebar.classList.add("collapsed");
 }
+
+// Also close sidebar on mobile when tapping anywhere on the chat area
+chat.onclick = () => {
+    if (window.innerWidth <= 768 && !sidebar.classList.contains("collapsed")) {
+        sidebar.classList.add("collapsed");
+    }
+};
+
 
 // Voice Input (Speech-to-Text)
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;

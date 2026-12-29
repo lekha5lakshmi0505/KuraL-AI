@@ -11,7 +11,7 @@ body {
     background-color: #f4ead5;
     color: #3d2511;
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     display: flex;
 }
@@ -42,6 +42,7 @@ body {
 }
 
 .new-chat-btn {
+    flex: 1;
     background: linear-gradient(135deg, #f3dca8 0%, #dfc084 100%);
     color: #3d220c;
     border: 1px solid #fff8eb;
@@ -55,7 +56,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin-bottom: 18px;
+    margin-bottom: 0;
     box-shadow: 0 3px 8px rgba(45, 24, 9, 0.25);
     white-space: nowrap;
 }
@@ -391,13 +392,14 @@ form {
 
 #input {
     flex: 1;
-    padding: 13px 18px;
+    min-width: 0;
+    padding: 13px 16px;
     border-radius: 12px;
     border: 1.5px solid #b58447;
     background: #fffcf5;
     color: #36200c;
     font-family: 'Lora', 'Noto Serif Tamil', serif;
-    font-size: 1rem;
+    font-size: 16px;
     outline: none;
 }
 
@@ -436,7 +438,7 @@ form {
         position: fixed;
         top: 0;
         left: 0;
-        height: 100vh;
+        height: 100dvh;
         z-index: 1000;
         box-shadow: 6px 0 20px rgba(0, 0, 0, 0.5);
     }
@@ -473,7 +475,8 @@ form {
 
     #preview-bar,
     form {
-        padding: 12px 14px;
+        flex-shrink: 0;
+        padding: 10px 12px;
         gap: 8px;
     }
 
@@ -484,4 +487,49 @@ form {
     .ezhuthaani-btn {
         padding: 0 14px;
     }
+}
+
+.sidebar-top-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.new-chat-btn {
+    flex: 1;
+    background: linear-gradient(135deg, #f3dca8 0%, #dfc084 100%);
+    color: #3d220c;
+    border: 1px solid #fff8eb;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-family: 'Cinzel', 'Noto Serif Tamil', serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 3px 8px rgba(45, 24, 9, 0.25);
+    white-space: nowrap;
+}
+
+.close-sidebar-btn {
+    background: rgba(255, 248, 232, 0.14);
+    color: #fdf6e7;
+    border: 1px solid #cfa56b;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.close-sidebar-btn:hover {
+    background: rgba(255, 248, 232, 0.28);
 }
