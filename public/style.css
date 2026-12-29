@@ -1,0 +1,431 @@
+@import url('https://googleapis.com');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Lora', 'Noto Serif Tamil', Georgia, serif;
+    background-color: #f4ead5;
+    color: #3d2511;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+}
+
+.workspace {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* Lighter Warm Honey-Teak Sidebar */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #7a4b26 0%, #5c3618 100%);
+    border-right: 2px solid #b58447;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    color: #fdf6e7;
+    transition: width 0.25s ease, padding 0.25s ease;
+    overflow: hidden;
+}
+
+.sidebar.collapsed {
+    width: 0;
+    padding: 16px 0;
+    border-right: none;
+}
+
+.new-chat-btn {
+    background: linear-gradient(135deg, #f3dca8 0%, #dfc084 100%);
+    color: #3d220c;
+    border: 1px solid #fff8eb;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-family: 'Cinzel', 'Noto Serif Tamil', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 8px rgba(45, 24, 9, 0.25);
+    white-space: nowrap;
+}
+
+.new-chat-btn:hover {
+    background: linear-gradient(135deg, #fae7be 0%, #ebd09b 100%);
+}
+
+.history-title {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #ebd3a7;
+    margin-bottom: 10px;
+    padding-left: 4px;
+    white-space: nowrap;
+}
+
+#history-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 248, 232, 0.1);
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #faeed7;
+    transition: all 0.15s;
+}
+
+.history-item:hover {
+    background: rgba(255, 248, 232, 0.2);
+}
+
+.history-item.active {
+    background: rgba(243, 220, 168, 0.28);
+    border-color: #f3dca8;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.history-item-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+.delete-chat-btn {
+    background: transparent;
+    border: none;
+    color: #ebd3a7;
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.delete-chat-btn:hover {
+    color: #ff8a80;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Lighter Sunlit Palmyra Leaf Canvas */
+.olaichuvadi-main {
+    flex: 1;
+    height: 100%;
+    background-color: #f7eed9;
+    background-image:
+        radial-gradient(ellipse at center, rgba(255, 251, 242, 0.85) 0%, rgba(235, 214, 173, 0.92) 100%),
+        repeating-linear-gradient(0deg, rgba(168, 123, 67, 0.05) 0px, rgba(168, 123, 67, 0.05) 1px, transparent 1px, transparent 4px);
+    box-shadow: inset 0 0 30px rgba(145, 102, 48, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.header {
+    background: rgba(219, 191, 140, 0.35);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.5px solid rgba(156, 107, 48, 0.3);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.toggle-sidebar-btn {
+    background: #ebd4a7;
+    color: #4a2a10;
+    border: 1.5px solid #b58447;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toggle-sidebar-btn:hover {
+    background: #dfc084;
+}
+
+.binding-hole {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #4a2a10;
+    box-shadow: inset 0 2px 3px #1f1005, 0 0 0 3px #c99a5b, 0 0 0 5px #8c5d2b;
+}
+
+.title-group {
+    text-align: center;
+}
+
+.header h1 {
+    font-family: 'Cinzel', 'Noto Serif Tamil', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #4a2a10;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: 0.8rem;
+    color: #7a4b26;
+}
+
+#chat {
+    flex: 1;
+    padding: 24px 10%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.msg {
+    max-width: 78%;
+    padding: 14px 18px;
+    border-radius: 14px;
+    line-height: 1.65;
+    font-size: 1rem;
+    white-space: normal;
+    word-wrap: break-word;
+    box-shadow: 0 3px 10px rgba(112, 72, 28, 0.12);
+}
+
+.msg p {
+    margin-bottom: 8px;
+}
+
+.msg p:last-child {
+    margin-bottom: 0;
+}
+
+/* Light Cream Palm-Leaf Strip for KuraL */
+.bot {
+    align-self: flex-start;
+    background: linear-gradient(180deg, #fffbf2 0%, #f5e6c8 100%);
+    color: #36200c;
+    border: 1px solid #cfa56b;
+    border-left: 5px solid #9c662b;
+}
+
+/* Warm Caramel-Amber Bubble for User */
+.user {
+    align-self: flex-end;
+    background: linear-gradient(180deg, #965d2e 0%, #78461e 100%);
+    color: #fffaf0;
+    border: 1px solid #633815;
+    border-right: 5px solid #dfc084;
+}
+
+.msg img {
+    max-width: 240px;
+    max-height: 240px;
+    border-radius: 8px;
+    display: block;
+    margin-bottom: 8px;
+    border: 2px solid #cfa56b;
+}
+
+.code-box {
+    position: relative;
+    background: #362111;
+    color: #faeed7;
+    padding: 34px 14px 14px 14px;
+    border-radius: 10px;
+    margin: 10px 0;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.9rem;
+    white-space: pre;
+    border: 1px solid #b58447;
+}
+
+.copy-code-btn {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: #8c5628;
+    color: #fffaf0;
+    border: 1px solid #dfc084;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.copy-code-btn:hover {
+    background: #a86b36;
+}
+
+.speak-btn {
+    margin-top: 8px;
+    background: rgba(156, 107, 48, 0.14);
+    color: #5c3618;
+    border: 1px solid #b58447;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-family: 'Lora', serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.speak-btn:hover {
+    background: rgba(156, 107, 48, 0.25);
+}
+
+#preview-bar {
+    display: none;
+    padding: 10px 10%;
+    background: rgba(219, 191, 140, 0.35);
+    border-top: 1px dashed #b58447;
+    align-items: center;
+    gap: 12px;
+}
+
+#preview-bar img {
+    height: 52px;
+    border-radius: 6px;
+    border: 2px solid #8c5d2b;
+}
+
+#remove-img {
+    background: #a63429;
+    color: #fffaf0;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+form {
+    display: flex;
+    padding: 16px 10%;
+    background: rgba(219, 191, 140, 0.35);
+    gap: 10px;
+    align-items: center;
+    border-top: 1.5px solid rgba(156, 107, 48, 0.3);
+}
+
+.upload-btn {
+    background: #ebd4a7;
+    color: #4a2a10;
+    border: 1.5px solid #b58447;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.upload-btn:hover {
+    background: #dfc084;
+}
+
+.upload-btn.recording {
+    background: #a63429;
+    color: #fffaf0;
+    border-color: #ff8a80;
+    animation: pulse-mic 1.2s infinite;
+}
+
+@keyframes pulse-mic {
+    0% {
+        box-shadow: 0 0 0 0 rgba(166, 52, 41, 0.5);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(166, 52, 41, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(166, 52, 41, 0);
+    }
+}
+
+.gallery-icon {
+    width: 22px;
+    height: 22px;
+    fill: #4a2a10;
+}
+
+#input {
+    flex: 1;
+    padding: 13px 18px;
+    border-radius: 12px;
+    border: 1.5px solid #b58447;
+    background: #fffcf5;
+    color: #36200c;
+    font-family: 'Lora', 'Noto Serif Tamil', serif;
+    font-size: 1rem;
+    outline: none;
+}
+
+#input:focus {
+    border-color: #7a4b26;
+}
+
+.ezhuthaani-btn {
+    background: linear-gradient(135deg, #6e411e 0%, #4d2b11 100%);
+    color: #fdf6e7;
+    border: 1.5px solid #b58447;
+    padding: 0 20px;
+    height: 48px;
+    border-radius: 12px;
+    font-family: 'Cinzel', 'Noto Serif Tamil', serif;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ezhuthaani-btn:hover {
+    background: linear-gradient(135deg, #824f27 0%, #5e3617 100%);
+}
+
+.ezhuthaani-icon {
+    width: 20px;
+    height: 20px;
+    fill: #f3dca8;
+}
