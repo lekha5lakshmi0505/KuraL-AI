@@ -429,3 +429,59 @@ form {
     height: 20px;
     fill: #f3dca8;
 }
+
+/* Mobile Responsive Layout */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 1000;
+        box-shadow: 6px 0 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .sidebar.collapsed {
+        width: 0;
+        padding: 16px 0;
+    }
+
+    .header {
+        padding: 12px 14px;
+    }
+
+    .header h1 {
+        font-size: 1.2rem;
+    }
+
+    .subtitle {
+        font-size: 0.72rem;
+    }
+
+    .binding-hole {
+        display: none;
+    }
+
+    #chat {
+        padding: 16px 14px;
+    }
+
+    .msg {
+        max-width: 88%;
+        font-size: 0.95rem;
+    }
+
+    #preview-bar,
+    form {
+        padding: 12px 14px;
+        gap: 8px;
+    }
+
+    .ezhuthaani-btn span {
+        display: none;
+    }
+
+    .ezhuthaani-btn {
+        padding: 0 14px;
+    }
+}

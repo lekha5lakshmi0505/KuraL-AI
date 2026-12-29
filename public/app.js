@@ -19,6 +19,9 @@ let sessions = JSON.parse(localStorage.getItem("kural_scrolls") || "[]");
 let currentSessionId = null;
 
 toggleSidebarBtn.onclick = () => sidebar.classList.toggle("collapsed");
+if (window.innerWidth <= 768) {
+    sidebar.classList.add("collapsed");
+}
 
 // Voice Input (Speech-to-Text)
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -108,11 +111,16 @@ function createNewSession() {
         id: Date.now().toString(),
         title: "New Scroll",
         messages: []
+
     };
     sessions.unshift(newSession);
     currentSessionId = newSession.id;
     saveSessions();
     renderWelcomeMessage();
+    if (window.innerWidth <= 768) {
+        sidebar.classList.add("collapsed");
+    }
+
 }
 
 function loadSession(id) {
@@ -139,6 +147,10 @@ function loadSession(id) {
         }
         chat.appendChild(div);
     });
+    if (window.innerWidth <= 768) {
+        sidebar.classList.add("collapsed");
+    }
+
     chat.scrollTop = chat.scrollHeight;
     renderSidebar();
 }
